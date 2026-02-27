@@ -18,32 +18,37 @@
 // ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 // OTHER DEALINGS IN THE SOFTWARE.
 
-cc_library_shared {
-    name: "libigfxcmrt",
-
-    srcs: [
-        "agnostic/hardware/cm_device.cpp",
-        "agnostic/hardware/cm_device_export.cpp",
-        "agnostic/hardware/cm_kernel_debugger.cpp",
-        "agnostic/hardware/cm_perf_statistics.cpp",
-        "agnostic/hardware/cm_queue.cpp",
-        "agnostic/hardware/cm_surface_manager.cpp",
-        "agnostic/hardware/cm_timer.cpp",
-        "agnostic/share/cm_avs_state_msg_ex.cpp",
-        "agnostic/share/cm_printf_host.cpp",
-        "agnostic/share/cm_rt_helpers.cpp",
-        "linux/hardware/cm_device_export_os.cpp",
-        "linux/hardware/cm_device_os.cpp",
-        "linux/hardware/cm_surface_manager_os.cpp",
-        "linux/hardware/cm_timer_os.cpp",
-        "linux/share/cm_performance.cpp",
-    ],
-
-    local_include_dirs: [
+cc_library_headers {
+    name: "libcmrt_headers",
+    export_include_dirs: [
         "agnostic/share",
         "agnostic/hardware",
         "linux/share",
         "linux/hardware",
+    ],
+
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libigfxcmrt",
+
+    srcs: [
+        "agnostic/share/cm_printf_host.cpp",
+        "agnostic/share/cm_rt_helpers.cpp",
+        "agnostic/share/cm_avs_state_msg_ex.cpp",
+        "agnostic/hardware/cm_device.cpp",
+        "agnostic/hardware/cm_device_export.cpp",
+        "agnostic/hardware/cm_surface_manager.cpp",
+        "agnostic/hardware/cm_timer.cpp",
+        "agnostic/hardware/cm_queue.cpp",
+        "agnostic/hardware/cm_perf_statistics.cpp",
+        "agnostic/hardware/cm_kernel_debugger.cpp",
+        "linux/share/cm_performance.cpp",
+        "linux/hardware/cm_device_os.cpp",
+        "linux/hardware/cm_surface_manager_os.cpp",
+        "linux/hardware/cm_device_export_os.cpp",
+        "linux/hardware/cm_timer_os.cpp",
     ],
 
     cflags: [
@@ -57,11 +62,11 @@ cc_library_shared {
         "-DISTDLIB_UMD",
         "-DVPHAL",
         "-D__CT__",
-        "-Digfxcmrt_EXPORTS",
     ],
 
     header_libs: [
         "libva_headers",
+        "libcmrt_headers",
     ],
 
     shared_libs: [
@@ -74,14 +79,5 @@ cc_library_shared {
         "libva",
         "libva-android",
     ],
-    vendor: true,
-}
-
-cc_library_headers {
-    name: "libcmrt_headers",
-    export_include_dirs: [
-        "linux/hardware",
-    ],
-
     vendor: true,
 }
